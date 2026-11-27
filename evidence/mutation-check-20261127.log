@@ -1,0 +1,6 @@
+A-phase: 28 passed in 0.18s
+M1-threshold-gte-to-gt: returncode=1 restored_sha_ok=True
+M2-disable-suppression: returncode=1 restored_sha_ok=True
+M3-drop-alert-write: returncode=1 restored_sha_ok=True
+C-phase: 28 passed in 0.18s
+MUTATION CHECK: PASS (mutants caught 3/3)

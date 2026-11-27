@@ -1,0 +1,41 @@
+# 示例告警规则（ClawHunt #2685 / S2-AUDIT-008）。
+# 规则以 YAML 配置：增减规则、改阈值、改窗口，只改本文件，无需改代码。
+# 时间一律 UTC；suppression_seconds 默认 3600（同一规则同一用户 1 小时内只告警一次）。
+rules:
+  - id: AUDIT-PHONE-VIEW-BURST
+    name: 同一用户 10 分钟内查看手机号明文超过 20 次
+    kind: count_in_window
+    action: view_phone_plaintext
+    window_seconds: 600
+    threshold: 21
+    severity: high
+    suppression_seconds: 3600
+
+  - id: AUDIT-OFFHOURS-EXPORT
+    name: 非工作时间批量导出
+    kind: off_hours_count
+    action: export
+    window_seconds: 3600
+    threshold: 1
+    work_hours_start: 9
+    work_hours_end: 18
+    severity: high
+    suppression_seconds: 3600
+
+  - id: AUDIT-MULTI-IP-LOGIN
+    name: 同一账号短时间内从多个 IP 摘要登录
+    kind: distinct_ip_login
+    action: login
+    window_seconds: 300
+    threshold: 3
+    severity: medium
+    suppression_seconds: 3600
+
+  - id: AUDIT-PERM-CHANGE-EXPORT
+    name: 权限变更后立即导出
+    kind: sequence
+    first_action: permission_change
+    second_action: export
+    window_seconds: 300
+    severity: high
+    suppression_seconds: 3600

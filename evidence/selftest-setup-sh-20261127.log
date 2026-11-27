@@ -1,0 +1,28 @@
+== 1/3 pytest ==
+............................                                             [100%]
+28 passed in 0.23s
+== 2/3 mutation check ==
+A-phase: 28 passed in 0.18s
+M1-threshold-gte-to-gt: returncode=1 restored_sha_ok=True
+M2-disable-suppression: returncode=1 restored_sha_ok=True
+M3-drop-alert-write: returncode=1 restored_sha_ok=True
+C-phase: 28 passed in 0.25s
+MUTATION CHECK: PASS (mutants caught 3/3)
+== 3/3 MANIFEST check ==
+./.gitignore: OK
+./README.md: OK
+./evidence/mutation-check-20261127.log: OK
+./evidence/pytest-20261127.log: OK
+./requirements.txt: OK
+./rules/example_rules.yaml: OK
+./scripts/mutation_check.py: OK
+./setup.sh: OK
+./src/__init__.py: OK
+./src/api.py: OK
+./src/events.py: OK
+./src/notifier.py: OK
+./src/rule_engine.py: OK
+./src/stubs.py: OK
+./tests/conftest.py: OK
+./tests/test_rule_engine.py: OK
+SELFTEST: PASS
